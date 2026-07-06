@@ -21,16 +21,9 @@ Empty inequalities in the board are represented as '-'
 
 """
 import sys
-
-#======================================================================#
-#*#*#*# Optional: Import any allowed libraries you may need here #*#*#*#
-#======================================================================#
 import numpy as np
 import time
 import copy
-#=================================#
-#*#*#*# Your code ends here #*#*#*#
-#=================================#
 
 ROW = "ABCDEFGHI"
 COL = "123456789"
@@ -196,9 +189,6 @@ class Board:
         Runs the forward checking algorithm to restrict the domains of all variables based on the values
         of reassigned variables
         '''
-        #======================================================================#
-		#*#*#*# TODO: Write your implementation of forward checking here #*#*#*#
-		#======================================================================#
         for var in reassigned_variables:
             assigned_value=self.config[var]
             if assigned_value == 0:
@@ -274,13 +264,6 @@ class Board:
                     return False
         return True
 
-        #=================================#
-		#*#*#*# Your code ends here #*#*#*#
-		#=================================#
-        
-    #=================================================================================#
-	#*#*#*# Optional: Write any other functions you may need in the Board Class #*#*#*#
-	#=================================================================================#
 
     def config_to_str(self):
             self.config_str = ""
@@ -302,26 +285,11 @@ class Board:
                         else:
                             self.config_str += '-'
 
-    #=================================#
-	#*#*#*# Your code ends here #*#*#*#
-	#=================================#
-
-#================================================================================#
-#*#*#*# Optional: You may write helper functions in this space if required #*#*#*#
-#================================================================================#
-
-#=================================#
-#*#*#*# Your code ends here #*#*#*#
-#=================================#
-
 def backtracking(board):
     '''
     Performs the backtracking algorithm to solve the board
     Returns only a solved board
     '''
-    #==========================================================#
-	#*#*#*# TODO: Write your backtracking algorithm here #*#*#*#
-	#==========================================================#
     variables = board.get_variables()
 
     #If assignment is complete, return assignment
@@ -343,26 +311,17 @@ def backtracking(board):
                 result.config_to_str()
                 return result
     return None
-    #=================================#
-	#*#*#*# Your code ends here #*#*#*#
-	#=================================#
     
 def solve_board(board):
     '''
     Runs the backtrack helper and times its performance.
     Returns the solved board and the runtime
     '''
-    #================================================================#
-	#*#*#*# TODO: Call your backtracking algorithm and time it #*#*#*#
-	#================================================================#
     start_time = time.time()
     solved_board = backtracking(board)
     end_time = time.time()
     runtime = end_time - start_time
     return solved_board, runtime # Replace with return values
-    #=================================#
-	#*#*#*# Your code ends here #*#*#*#
-	#=================================#
 
 def print_stats(runtimes):
     '''
